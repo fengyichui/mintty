@@ -3056,20 +3056,20 @@ confirm_exit(void)
       cpos ++;
   }
 #else
-  wchar * proclist = grandchild_process_list();
-  if (!proclist)
-    return true;
+//  wchar * proclist = grandchild_process_list();
+//  if (!proclist)
+//    return true;
 #endif
 
-  wchar * msg_pre = _W("Processes are running in session:");
+  wchar * msg_pre = _W("Processes are running in session");
   wchar * msg_post = _W("Close anyway?");
 
-  wchar * wmsg = newn(wchar, wcslen(msg_pre) + wcslen(proclist) + wcslen(msg_post) + 2);
+  wchar * wmsg = newn(wchar, wcslen(msg_pre) + wcslen(msg_post) + 2);
   wcscpy(wmsg, msg_pre);
   wcscat(wmsg, W("\n"));
-  wcscat(wmsg, proclist);
+//  wcscat(wmsg, proclist);
   wcscat(wmsg, msg_post);
-  free(proclist);
+//  free(proclist);
 
   int ret = message_box_w(
               wnd, wmsg,
